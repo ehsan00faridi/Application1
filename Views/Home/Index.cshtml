@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Home";//@await Component.InvokeAsync("Bookcalss");
+}
+
+<form class="d-flex justify-content-center mb-4" asp-controller="Book"
+      asp-action="BookList"
+      asp-route-page="1">
+    <div class="input-group w-50">
+        <input value="@ViewBag.search"
+               name="search"
+               class="form-control"
+               placeholder="جستجوی کتاب یا توضیحات..." />
+        <button class="btn btn-primary" type="submit">
+            <i class="fa fa-search"></i>
+        </button>
+    </div>
+</form>
+
+@* @await Component.InvokeAsync("Bookcalss"); *@
+<h1 class="auth-card p" style="align-content:center; color:aqua;font:oblique;">  Product </h1>
+
+
+@await Component.InvokeAsync("Bookcalss", new { ShowHome = true, IsNew = false})
+
+<br />
+<hr />
+
+
+@await Component.InvokeAsync("Bookcalss", new { ShowHome = false, IsNew = false })
+
+
+
+
+
+
+
+<hr/>
+<hr />
+<hr />
+@* 
+    
+<h2 style="text-align : center">
+    کتاب های جدید
+</h2> *@
+@* @await Component.InvokeAsync("HoomBook", new { ShowHome = true, IsNew = true });
+ *@

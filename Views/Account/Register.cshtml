@@ -1,0 +1,41 @@
+﻿@model RegisterDto
+@{
+    ViewData["Title"] = "ثبت نام";
+}
+
+<style>
+  
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1>عضویت در سایت</h1>
+        <p>برای ایجاد حساب کاربری، اطلاعات زیر را تکمیل کنید</p>
+
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="error-text mb-3"></div>
+
+            <div class="custom-input-group">
+                <label asp-for="Email">ایمیل</label>
+                <input asp-for="Email" type="email" placeholder="مثال: user@site.com" dir="ltr" />
+                <span asp-validation-for="Email" class="error-text"></span>
+            </div>
+
+            <div class="custom-input-group">
+                <label asp-for="Password">رمز عبور</label>
+                <input asp-for="Password" type="password" placeholder="••••••••" dir="ltr" />
+                <span asp-validation-for="Password" class="error-text"></span>
+            </div>
+
+            <div class="custom-input-group">
+                <label asp-for="Confirmpassword">تکرار رمز عبور</label>
+                <input asp-for="Confirmpassword" type="password" placeholder="••••••••" dir="ltr" />
+                <span asp-validation-for="Confirmpassword" class="error-text"></span>
+            </div>
+
+            <button type="submit" class="btn-register">ثبت نام</button>
+
+            <div class="login-link">
+                حساب کاربری دارید؟ <a href="/Account/Login">وارد شوید</a>
+            </div>
+        </form>

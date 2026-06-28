@@ -1,0 +1,120 @@
+﻿ @using DataAccess.Models
+@model Book
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="myHeader">
+    <div class="headerItems">
+        <img class="headImg" src="/api/Fileroot/GetFile?filename=@Model.Img" alt="@Model.Title">
+        <img src="~/api/Fileroot/GetFile?filename=@Model.Img" />@Model.Img
+    </div>
+
+    <input type="hidden" id="bookId" value="@Model.Id" />
+    <div class="headerItems">
+        <h1>
+           @Model.Title
+        </h1>
+        <p>
+            @Model.Description
+        </p>
+        <p>
+           @Model.Author.Name
+        </p>
+
+        <div class="bookPrice">
+            <input id="bookIntPrice" type="hidden" value="15000">
+            <strong id="bookShowPrice"> @Model.Price تومان </strong>
+            <div>
+                تعداد :  <input id="countInput" type="number" min="1" value="1">
+
+            </div>
+        </div>
+
+        <div id="addSection">
+            <a onclick="AddToBasket()" id="addBtn" class="cartBtn atext" style="margin-top: 15px;">
+                افزودن به سبد
+            </a>
+        </div>
+
+        <div id="countSection" style="display:none;">
+            تعداد :
+            <input id="countInput" type="number" min="1" value="1">
+        </div>
+        @if (Model.IsAvail)
+        {
+
+            <a onclick="AddToBasket() " class="cartBtn atext" style="margin-top: 15px;">
+                افزودن به سبد
+            </a>
+        }
+        else
+        {
+            <p  class="cartBtn atext" style="margin-top: 10px; ">
+                اتمام موجودی
+            </p>
+        }
+
+    </div>
+
+
+
+</div>
+
+
+@section Scripts{
+
+    <script>
+        function AddToBasket() {
+
+            var bookId = document.getElementById("bookId").value;
+            var qty = document.getElementById("countInput").value;
+
+            var data = {
+                bookId: bookId,
+                qty: qty
+            };
+
+            fetch('/Order/AddToBasket', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+
+                if (data.res == false) {
+
+                    Swal.fire({
+                        title: "ثبت نام",
+                        text: "شما باید در سایت لاگین کنید",
+                        icon: "question"
+                    });
+
+                } else {
+
+                    Swal.fire({
+                        position: "top-end",
+                        icon: "success",
+                        title: "به سبد خرید اضافه شد",
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+
+                    document.getElementById("addSection").style.display = "none";
+                    document.getElementById("countSection").style.display = "block";
+
+                }
+
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+            });
+
+        }
+
+
+    </script>
+}
+

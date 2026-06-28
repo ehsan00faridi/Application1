@@ -1,0 +1,44 @@
+﻿@model LoginDto
+@{
+    ViewData["Title"] = "ورود";
+}
+
+<style>
+
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h1>خوش آمدید</h1>
+        <p>لطفاً اطلاعات خود را برای ورود وارد کنید</p>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="error-text mb-3"></div>
+
+            <div class="custom-input-group">
+                <label asp-for="Email">ایمیل</label>
+                <input asp-for="Email" type="email" placeholder="مثال: user@site.com" dir="ltr" />
+                <span asp-validation-for="Email" class="error-text"></span>
+            </div>
+
+            <div class="custom-input-group">
+                <label asp-for="Password">رمز عبور</label>
+                <input asp-for="Password" type="password" placeholder="••••••••" dir="ltr" />
+                <span asp-validation-for="Password" class="error-text"></span>
+            </div>
+
+            <div class="checkbox-group">
+                <input asp-for="RememberMe" type="checkbox" id="remember" />
+                <label asp-for="RememberMe" for="remember">مرا به خاطر بسپار</label>
+            </div>
+            <a asp-action="Register" class="my-xxl-5">Register</a>
+            <button type="submit" class="btn-login">ورود به سیستم</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
